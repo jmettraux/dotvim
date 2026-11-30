@@ -282,6 +282,11 @@ runtime ftplugin/man.vim
   " use :only to make the help window fullscreen...
 
 "
+" Toggle cursorcolumn
+
+command! -nargs=0 CursorColumn :set cursorcolumn!
+
+"
 " Trees
 
 "command! -nargs=0 Tlib :Vt lib/
