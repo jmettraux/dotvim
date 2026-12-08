@@ -178,6 +178,10 @@ function! s:OpenGitLog(all)
   nnoremap <buffer> <silent> <CR> :call <SID>OpenCommit(<SID>ExtractSha())<CR>
   nnoremap <buffer> <silent> <SPACE> :call <SID>OpenCommit(<SID>ExtractSha())<CR>
 
+  nnoremap <buffer> <silent> A :call <SID>OpenGitLog(1)<Bar>bdelete #<CR>
+  nnoremap <buffer> <silent> B :call <SID>OpenGitLog(1)<Bar>bdelete #<CR>
+  nnoremap <buffer> <silent> L :call <SID>OpenGitLog(0)<Bar>bdelete #<CR>
+
   "nnoremap <buffer> <silent> c :call <SID>CheckoutCommit(<SID>ExtractSha())<CR>
   "nnoremap <buffer> <silent> M :call <SID>CheckoutCommit('master')<CR>
 
@@ -185,6 +189,7 @@ function! s:OpenGitLog(all)
 endfunction " OpenGitLog
 
 command! -nargs=0 GitLog :call <SID>OpenGitLog(0)
+command! -nargs=0 GitLogAll :call <SID>OpenGitLog(1)
 nnoremap <silent> <leader>l :call <SID>OpenGitLog(0)<CR>
 nnoremap <silent> <leader>L :call <SID>OpenGitLog(1)<CR>
 
