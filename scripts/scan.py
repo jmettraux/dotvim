@@ -78,6 +78,10 @@ c_lines = []
   #
   # comments displaying
 
+maxlen = 1
+  #
+for i, l in ls:
+  maxlen = max(maxlen, len(str(i)))
 
 for i, l in ls:
 
@@ -106,7 +110,7 @@ for i, l in ls:
     for ii, ll in c_lines[1:]:
       if len(ll) > 70:
         ll = ll[0:70] + '...'
-      print('%5d %s' % (ii, ll))
+      print(f"%{maxlen}d %s" % (ii, ll))
 
   c_lines = []
 
@@ -117,6 +121,6 @@ for i, l in ls:
 
   for r in rs:
     if re.search(r, l):
-      print('%5d %s' % (i, l))
+      print(f"%{maxlen}d %s" % (i, l))
       break
 
