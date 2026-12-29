@@ -268,6 +268,7 @@ set wildignore=*.swp
 
 
 let g:markdown_fenced_languages = [ 'html', 'js=javascript', 'ruby', 'python', 'c', 'java', 'yaml', 'json' ]
+let g:markdown_minlines = 500
 
 "nnoremap <C-l> 0 39l
 nnoremap <C-l> :silent execute "normal! 0 " . (col("$") / 2) . "l"<CR>:echo<CR>
@@ -300,4 +301,6 @@ command! -nargs=0 Kru :set keymap=russian-yawerty-jp
 command! -nargs=0 Kno :set keymap=
 "command! -nargs=0 Sof :source ~/.vim/fraccents.vim
 command! -nargs=0 French :source ~/.vim/fraccents.vim
+
+command! -nargs=0 Resync :syntax sync fromstart
 
