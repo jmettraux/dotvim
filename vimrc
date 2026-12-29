@@ -269,6 +269,11 @@ set wildignore=*.swp
 
 let g:markdown_fenced_languages = [ 'html', 'js=javascript', 'ruby', 'python', 'c', 'java', 'yaml', 'json' ]
 let g:markdown_minlines = 500
+  "
+  " If it still breaks on large files, you can limit the cost of highlighting
+  " long lines with `:set synmaxcol=300` or similar, and check what's happening
+  " with `:syntax sync` (to view current settings) and
+  " `:echo &syntax &filetype`.
 
 "nnoremap <C-l> 0 39l
 nnoremap <C-l> :silent execute "normal! 0 " . (col("$") / 2) . "l"<CR>:echo<CR>
